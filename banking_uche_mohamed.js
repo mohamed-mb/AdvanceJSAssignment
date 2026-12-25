@@ -1,52 +1,75 @@
 const accounts = [
-{ id: 101, holder: 'Ali Hassan', balance: 2500, isActive: true, transactions:
-[200, -50, -100] },
-{ id: 102, holder: 'Sara Ali', balance: null, isActive: true, transactions:
-[500, -120] },
-{ id: 103, holder: null, balance: 900, isActive: false, transactions:
-[100, -20, -30] },
-{ id: 104, holder: 'John Doe', balance: 5000, isActive: true, transactions:
-[1000, -200, -300, 150] }
+  {
+    id: 101,
+    holder: "Ali Hassan",
+    balance: 2500,
+    isActive: true,
+    transactions: [200, -50, -100],
+  },
+  {
+    id: 102,
+    holder: "Sara Ali",
+    balance: null,
+    isActive: true,
+    transactions: [500, -120],
+  },
+  {
+    id: 103,
+    holder: null,
+    balance: 900,
+    isActive: false,
+    transactions: [100, -20, -30],
+  },
+  {
+    id: 104,
+    holder: "John Doe",
+    balance: 5000,
+    isActive: true,
+    transactions: [1000, -200, -300, 150],
+  },
 ];
 
 const roleCapabilities = {
-Viewer: {
-viewAccount(accountId) {
-return `${this.name} viewed account ${accountId}`;
-}
-},
+  Viewer: {
+    viewAccount(accountId) {
+      return `${this.name} viewed account ${accountId}`;
+    },
+  },
 
-Auditor: {
-viewAuditLogs() {
-return `${this.name} viewed audit logs`;
-}
-},
+  Auditor: {
+    viewAuditLogs() {
+      return `${this.name} viewed audit logs`;
+    },
+  },
 
-Approver: {
-approveLoan(loanId) {
-return `${this.name} approved loan ${loanId}`;
-}
-},
+  Approver: {
+    approveLoan(loanId) {
+      return `${this.name} approved loan ${loanId}`;
+    },
+  },
 
-TransferOperator: {
-transferFunds(fromId, toId, amount) {
-return `${this.name} transferred $${amount} from ${fromId} to ${toId}`;
-}
-}
+  TransferOperator: {
+    transferFunds(fromId, toId, amount) {
+      return `${this.name} transferred $${amount} from ${fromId} to ${toId}`;
+    },
+  },
 };
+//---------------------------------ANSWERS---------------------------------------
+//Authors: Uche & Mohamed
+//Contains answers for Tasks 1-9 & Optional Taks
 
 //TASK 1
 function formatAccount(account) {
-// your code
-//- solution 1
-const safeBalance = account.balance ?? 0;
+  // your code
+  //- solution 1
+  const safeBalance = account.balance ?? 0;
 
   return {
     ...account,
-    holder: account.holder ?? 'UNKNOWN',
+    holder: account.holder ?? "UNKNOWN",
     balance: safeBalance,
-    status: account.isActive ? 'ACTIVE' : 'INACTIVE',
-    availableBalance: safeBalance
+    status: account.isActive ? "ACTIVE" : "INACTIVE",
+    availableBalance: safeBalance,
   };
 
   /* - solution 2 using template literals
@@ -65,160 +88,154 @@ let status = account.isActive ? "ACTIVE" : "INACTIVE";
 // Expected output for accounts[2] — null holder:
 // { ..., holder: 'UNKNOWN', status: 'INACTIVE' }
 
-accounts.forEach( (acc) =>{
-    let myvar = formatAccount(acc)
-    console.log(myvar)
-}
-);
+console.log("TASK 1");
+accounts.forEach((acc) => {
+  let myvar = formatAccount(acc);
+  console.log(myvar);
+});
 
 //TASK 2
 let result = [];
 for (let i = 0; i < accounts.length; i++) {
-if (accounts[i].isActive && (accounts[i].balance ?? 0) > 1000) {
-result.push({
-id: accounts[i].id,
-holder: (accounts[i].holder ?? 'UNKNOWN').toUpperCase(),
-balanceWithBonus: (accounts[i].balance ?? 0) * 1.02
-});
-}
+  if (accounts[i].isActive && (accounts[i].balance ?? 0) > 1000) {
+    result.push({
+      id: accounts[i].id,
+      holder: (accounts[i].holder ?? "UNKNOWN").toUpperCase(),
+      balanceWithBonus: (accounts[i].balance ?? 0) * 1.02,
+    });
+  }
 }
 
-let filteredAccouts = accounts.filter(acc => (acc.balance ?? 0) > 1000)
-//console.log(filteredAccouts)
-let finalResult = filteredAccouts.map((acc) => (
-{
-id: acc.id,
-holder: (acc.holder ?? 'UNKNOWN').toUpperCase(),
-balanceWithBonus: (acc.balance ?? 0) * 1.02
-    }))
-//console.log(finalResult)
+let finalResult = accounts
+  .filter((acc) => (acc.balance ?? 0) > 1000)
+  .map((acc) => ({
+    id: acc.id,
+    holder: (acc.holder ?? "UNKNOWN").toUpperCase(),
+    balanceWithBonus: (acc.balance ?? 0) * 1.02,
+  }));
+
+console.log("TASK 2");
+console.log(finalResult);
 
 //TASK 3
 function getNetTransactionTotal(transactions) {
-// your code
-if (transactions.length == 0){
-    console.log(0)
+  // your code
+  if (transactions.length == 0) {
+    console.log(0);
+  } else {
+    let reducedData = transactions.reduce(
+      (total, transaction) => total + transaction,
+      0,
+    );
+    console.log(reducedData);
+  }
 }
-else{
-let reducedData = transactions.reduce((total,transaction) => total + transaction,
-0)
-//reduce((accumulator,value)=>{},0)
-/*
-Iteration	Previous_total	Transaction	    New_total
-Start	        0		         -               0
-1	            0	            200	            200
-2	            200         	-50	            150
-3	            150         	-100	        50
-*/
-console.log(reducedData)
-}
-
-}
-// getNetTransactionTotal([200, -50, -100]); // → 50
-// getNetTransactionTotal([500, -120]); // → 380
-// getNetTransactionTotal([1000, -200, -300, 150]); // → 650
-// getNetTransactionTotal([]); // → 0
+console.log("TASK 3");
+getNetTransactionTotal([200, -50, -100]); // → 50
+getNetTransactionTotal([500, -120]); // → 380
+getNetTransactionTotal([1000, -200, -300, 150]); // → 650
+getNetTransactionTotal([]); // → 0
 
 //TASK 4
 function processAccounts(accounts, formatter) {
-// your code
-let processedVar = accounts.map(formatter)
-//console.log(processedVar)
+  // your code
+  return accounts.map(formatter);
 }
 // Usage examples:
 const summaries = processAccounts(accounts, formatAccount);
 // → applies formatAccount to every account, returns new array
-const names = processAccounts(accounts, (acc) => acc.holder ?? 'UNKNOWN');
+const names = processAccounts(accounts, (acc) => acc.holder ?? "UNKNOWN");
 // → returns array of holder names
-// let ids = accounts.map((acc) => acc.holder + " is holding account with id " + acc.id)
-// console.log(ids)
+console.log("TASK 4");
+console.log(summaries)
+console.log(names)
 
 //TASK 5
 const accountAlert = {
-bankName: 'Secure Bank',
-sendAlert() {
-console.log(this.bankName + ' alert sent');
-}
+  bankName: "Secure Bank",
+  sendAlert() {
+    console.log(this.bankName + " alert sent");
+  },
 };
 // Broken — this.bankName is undefined inside the callback:
 //setTimeout(accountAlert.sendAlert, 1000);
 //Fixed
-let alertVar = accountAlert.sendAlert.bind(accountAlert)
-//setTimeout(alertVar, 1000);
-/*
-const person = { name: "Alex" };
-
-function introduce(greeting, punctuation) {
- console.log(`${greeting}, I am ${this.name}${punctuation}`);
-}
-
-introduce.call(person,"Hi","....")
-
-const introduceAlex = introduce.bind(person);
-console.log(introduceAlex)
-// Called later:
-//introduceAlex("Hey", "!!!");
-*/
+console.log("TASK 5");
+let alertVar = accountAlert.sendAlert.bind(accountAlert);
+setTimeout(alertVar, 1000);
 
 
 //TASK 6
 function createFeeCalculator(rate) {
-// your code — do not calculate anything here yet
-return function(amount){
-        return rate * amount
-    }
+  // your code — do not calculate anything here yet
+  return function (amount) {
+    return rate * amount;
+  };
 }
 const wireFee = createFeeCalculator(0.015);
 const internationalFee = createFeeCalculator(0.03);
 const atmFee = createFeeCalculator(0.005);
-//console.log(wireFee(1000)); // → 15
-//console.log(wireFee(2000)); // → 30
-//console.log(internationalFee(1000)); // → 30
-//console.log(atmFee(500)); // → 2.5
+
+console.log("TASK 6");
+console.log(wireFee(1000)); // → 15
+console.log(wireFee(2000)); // → 30
+console.log(internationalFee(1000)); // → 30
+console.log(atmFee(500)); // → 2.5
 
 //TASK 7
 function createEmployee(name) {
-return { name };
+  return { name };
 }
-//Object.assign(createEmployee('Ali'), roleCapabilities.Viewer,
-//roleCapabilities.Auditor)
+
 // Build these three employees:
-const ali = Object.assign(createEmployee('Ali'),roleCapabilities.Viewer,roleCapabilities.Auditor)// Admin-level: Viewer + Auditor
-const sara = Object.assign(createEmployee('Sara'),roleCapabilities.Viewer,roleCapabilities.TransferOperator)// Operations: Viewer + TransferOperator
-const mona = Object.assign(createEmployee('Mona'),roleCapabilities.Approver,roleCapabilities.Auditor,roleCapabilities.Viewer)// Senior: Approver + Auditor + Viewer
+const ali = Object.assign(
+  createEmployee("Ali"),
+  roleCapabilities.Viewer,
+  roleCapabilities.Auditor,
+); // Admin-level: Viewer + Auditor
+const sara = Object.assign(
+  createEmployee("Sara"),
+  roleCapabilities.Viewer,
+  roleCapabilities.TransferOperator,
+); // Operations: Viewer + TransferOperator
+const mona = Object.assign(
+  createEmployee("Mona"),
+  roleCapabilities.Approver,
+  roleCapabilities.Auditor,
+  roleCapabilities.Viewer,
+); // Senior: Approver + Auditor + Viewer
 
 // Expected behaviour:
-//console.log(ali.viewAccount(101)); // → 'Ali viewed account 101'
-//console.log(ali.viewAuditLogs()); // → 'Ali viewed audit logs'
-//console.log(sara.viewAccount(102)); // → 'Sara viewed account 102'
-//console.log(sara.transferFunds(101, 102, 500)); // → 'Sara transferred $500 from 101 to 102'
-//console.log(mona.approveLoan('L-99')); // → 'Mona approved loan L-99'
-//console.log(mona.viewAuditLogs()); // → 'Mona viewed audit logs'
-//console.log(mona.viewAccount(104)); // → 'Mona viewed account 104'
+console.log("TASK 7");
+console.log(ali.viewAccount(101)); // → 'Ali viewed account 101'
+console.log(ali.viewAuditLogs()); // → 'Ali viewed audit logs'
+console.log(sara.viewAccount(102)); // → 'Sara viewed account 102'
+console.log(sara.transferFunds(101, 102, 500)); // → 'Sara transferred $500 from 101 to 102'
+console.log(mona.approveLoan('L-99')); // → 'Mona approved loan L-99'
+console.log(mona.viewAuditLogs()); // → 'Mona viewed audit logs'
+console.log(mona.viewAccount(104)); // → 'Mona viewed account 104'
 
 //TASK 8
-// const mo = {name:"Ali"}
-// const mr = {age:30}
-// mo.prototype = mr
-// console.log(mo.prototype.age)
-
 class BankEmployee {
-constructor(name) {
-this.name = name;
-}
-getName() {
-return this.name;
-}
+  constructor(name) {
+    this.name = name;
+  }
+  getName() {
+    return this.name;
+  }
 }
 // Your task: apply two capabilities to the prototype here
 // Object.assign(BankEmployee.prototype, ...);
-Object.assign(BankEmployee.prototype,roleCapabilities.Viewer,roleCapabilities.Auditor)// Admin-level: Viewer + Auditor
+Object.assign(
+  BankEmployee.prototype,
+  roleCapabilities.Viewer,
+  roleCapabilities.Auditor,
+); // Admin-level: Viewer + Auditor
 // Then create an instance and prove the methods work:
-const reviewer = new BankEmployee('Layla'); // reviewer is a BankEmployee
-//console.log(reviewer.viewAccount(103))
-//console.log(reviewer.viewAuditLogs())
-// reviewer.viewAccount(103) → ?
-// reviewer.viewAuditLogs() → ?
+const reviewer = new BankEmployee("Layla"); // reviewer is a BankEmployee
+console.log("TASK 8");
+console.log(reviewer.viewAccount(103))
+console.log(reviewer.viewAuditLogs())
 
 
 //TASK 9
@@ -263,30 +280,17 @@ permission systems?
 small object
 */
 
-//TASK 10
+//Optional Task
 const secureTransfer = {
-transferIfApproved(amount, approved) {
- if (!approved) {
-    return 'Transfer denied' 
- }
-    return `Transfered $${amount} Successfully`
-}};
+  transferIfApproved(amount, approved) {
+    if (!approved) {
+      return "Transfer denied";
+    }
+    return `Transfered $${amount} Successfully`;
+  },
+};
 // Add the capability to sara:
 Object.assign(sara, secureTransfer);
-//console.log(sara.transferIfApproved(5000, false)); // → 'Transfer denied'
-
-
-
-const accountsAlert = {
-bankName: 'Secure Bank',
-sendAlert() {
-console.log(this.bankName + ' alert sent');
-}
-};
-
-const employeeAlert = {
-bankName: 'in Secure Bank'
-};
-let alertVar2 = accountsAlert.sendAlert.bind(employeeAlert)
-setTimeout(alertVar2, 1000)
+console.log("Optional TASK");
+console.log(sara.transferIfApproved(5000, false)); // → 'Transfer denied'
 console.log(sara.transferIfApproved(5000, true)); // → success message with amount
