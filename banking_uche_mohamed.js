@@ -156,13 +156,13 @@ console.log(names);
 const accountAlert = {
   bankName: "Secure Bank",
   sendAlert() {
+    console.log("TASK 5");
     console.log(this.bankName + " alert sent");
   },
 };
 // Broken — this.bankName is undefined inside the callback:
 //setTimeout(accountAlert.sendAlert, 1000);
 //Fixed
-console.log("TASK 5");
 let alertVar = accountAlert.sendAlert.bind(accountAlert);
 setTimeout(alertVar, 1000);
 
