@@ -56,7 +56,7 @@ const roleCapabilities = {
 };
 //---------------------------------ANSWERS---------------------------------------
 //Authors: Uche & Mohamed
-//Contains answers for Tasks 1-9 & Optional Taks
+//Contains answers for Tasks 1-9 & Optional Tak
 
 //TASK 1
 function formatAccount(account) {
@@ -117,18 +117,19 @@ let finalResult = accounts
 console.log("TASK 2");
 console.log(finalResult);
 
+/*
+The functional version is declarative - tells what to do; 
+The loop version is imperative - tells how to do it;
+*/
 //TASK 3
 function getNetTransactionTotal(transactions) {
   // your code
-  if (transactions.length == 0) {
-    console.log(0);
-  } else {
-    let reducedData = transactions.reduce(
-      (total, transaction) => total + transaction,
-      0,
-    );
-    console.log(reducedData);
-  }
+  let reducedData = transactions.reduce(
+    (total, transaction) => total + transaction,
+    0,
+  );
+  // The initial value 0 starts the accumulator at zero and prevents errors when the array is empty.
+  console.log(reducedData);
 }
 console.log("TASK 3");
 getNetTransactionTotal([200, -50, -100]); // → 50
@@ -137,6 +138,7 @@ getNetTransactionTotal([1000, -200, -300, 150]); // → 650
 getNetTransactionTotal([]); // → 0
 
 //TASK 4
+// formatter is passed as an argument just like any other value, like accounts- thus functions are  first-class citizen in Javascript.
 function processAccounts(accounts, formatter) {
   // your code
   return accounts.map(formatter);
@@ -147,8 +149,8 @@ const summaries = processAccounts(accounts, formatAccount);
 const names = processAccounts(accounts, (acc) => acc.holder ?? "UNKNOWN");
 // → returns array of holder names
 console.log("TASK 4");
-console.log(summaries)
-console.log(names)
+console.log(summaries);
+console.log(names);
 
 //TASK 5
 const accountAlert = {
@@ -164,6 +166,11 @@ console.log("TASK 5");
 let alertVar = accountAlert.sendAlert.bind(accountAlert);
 setTimeout(alertVar, 1000);
 
+/*
+In the broken code, passing a method as a plain callback loses its original this binding.
+setTimeout calls the method without accountAlert as its receiver,
+so this refers to the timer context instead of accountAlert.
+*/
 
 //TASK 6
 function createFeeCalculator(rate) {
@@ -181,6 +188,10 @@ console.log(wireFee(1000)); // → 15
 console.log(wireFee(2000)); // → 30
 console.log(internationalFee(1000)); // → 30
 console.log(atmFee(500)); // → 2.5
+
+/*
+Currying is more practical as it lets us reuse a fixed rate for multiple amounts without passing the same rate every time.
+*/
 
 //TASK 7
 function createEmployee(name) {
@@ -211,9 +222,15 @@ console.log(ali.viewAccount(101)); // → 'Ali viewed account 101'
 console.log(ali.viewAuditLogs()); // → 'Ali viewed audit logs'
 console.log(sara.viewAccount(102)); // → 'Sara viewed account 102'
 console.log(sara.transferFunds(101, 102, 500)); // → 'Sara transferred $500 from 101 to 102'
-console.log(mona.approveLoan('L-99')); // → 'Mona approved loan L-99'
+console.log(mona.approveLoan("L-99")); // → 'Mona approved loan L-99'
 console.log(mona.viewAuditLogs()); // → 'Mona viewed audit logs'
 console.log(mona.viewAccount(104)); // → 'Mona viewed account 104'
+
+/*
+Composition - 
+Composition is practical here because 
+versatality - employee object can have different combinations of independent role capabilities, which can be combined dynamically. 
+*/
 
 //TASK 8
 class BankEmployee {
@@ -234,50 +251,69 @@ Object.assign(
 // Then create an instance and prove the methods work:
 const reviewer = new BankEmployee("Layla"); // reviewer is a BankEmployee
 console.log("TASK 8");
-console.log(reviewer.viewAccount(103))
-console.log(reviewer.viewAuditLogs())
+console.log(reviewer.viewAccount(103));
+console.log(reviewer.viewAuditLogs());
 
+/*
+Memory Implementations
+Object.assign() copies only the function reference, not the implementation. 
+Therefore, Task 7 does not create a completely new function object for every employee.
+But the main memory advantage of Task 8 is that the method properties are shared through the prototype instead of being stored separately on every object.
+*/
 
 //TASK 9
 /*
 Q1 Why is a pure function easier to test
 in a banking application? - 
-cannot change original argument  inside pure function
-function add(account){
-account.name + "" - correct
-account = account1 - wroong 
-}
-
+A pure function always produces the same output for the same set of inputs and doesnot modify external data. 
+This reduces unexpected side effects in financial calculations - banking apps
+Testing is also easier when the behaviour is not changing, we can provide certain inputs and compare the output later.
 
 Q2 When would you choose bind instead
 of calling the method directly?
-store the function and use it later
-and preserve the this
-
+I would choose .bind() when I need to pass the method as a callback and also preseve its this context; as bind returns a function
+which can be stored and used later
+accountAlert.sendAlert.bind(accountAlert); // exceutes later
+Calling the method directly executes it immediately.
+accountAlert.sendAlert(); // executes immediately
 
 Q3 What is the difference between a first-
 class function and a higher-order
 function?
-first class function - function which can be stored, returned and passed as a argument
-higher order function - function which takes another function as an argument / returns another function
-
+first- class function - 
+The function is treated as a value, which can be assigned to variables, passed as an argument to a function and returned from another functions.
+const formatter = account => account.holder;
+higher-order function - 
+A function which takes another function as an argument / returns a function.
+function processAccounts(accounts, formatter) {
+  return accounts.map(formatter);
+}
 
 
 Q4 What is the difference between
 currying and bind? When would you use
 each one?
 
-currying - sequencial excution
-bind - delayed excution
-
-use bind to preserve the 'this' of the calling object
-
+currying - 
+1.transforms a function into a sequence of functions that takes arguments in stages.
+2. use - when need to reuse a function with fixed arguments
+const wireFee = createFeeCalculator(0.015);
+bind - 
+1.creates a new function with preserved this context; the new function can be stored and used later.
+2.use - to preserve the 'this' of the calling object
+const alert = accountAlert.sendAlert.bind(accountAlert);
 
 Q5 Why do teams prefer composition
 over deep inheritance hierarchies in
 permission systems?
-
-small object
+1. Allow developers to combine small, reusable components without creating separate Classes for every new usecases.
+2. This make the code scalable, testable and maintainable.
+Example: Role-based-responsiblities
+Object.assign(
+  employee,
+  roleCapabilities.Viewer,
+  roleCapabilities.Auditor
+);
 */
 
 //Optional Task
